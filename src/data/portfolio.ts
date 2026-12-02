@@ -255,8 +255,8 @@ export const instagram = {
 export const contact = {
   email: 'creatsbyanirban@gmail.com',
   href: 'mailto:creatsbyanirban@gmail.com',
-  whatsapp: 'https://wa.me/919153910966',
-  whatsappLabel: '+91 91539 10966',
+  whatsapp: 'https://wa.me/8944839676',
+  whatsappLabel: '8944839676',
 }
 
 /* --------------------------------------------------------------------------
