@@ -252,6 +252,11 @@ export const instagram = {
   handle: '@anirban.Creates',
 }
 
+export const contact = {
+  email: 'creatsbyanirban@gmail.com',
+  href: 'mailto:creatsbyanirban@gmail.com',
+}
+
 /* --------------------------------------------------------------------------
    Shoot diaries
 -------------------------------------------------------------------------- */

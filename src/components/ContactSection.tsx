@@ -1,10 +1,6 @@
-import { instagram } from '../data/portfolio'
+import { contact, instagram } from '../data/portfolio'
 import { Icon } from './Icon'
 
-/**
- * Contact intentionally leans on Instagram: the biography source does not
- * include a working email address, so no email link is rendered.
- */
 export const ContactSection = () => (
   <section className="contact" id="contact" aria-labelledby="contact-title">
     <div className="contact-inner">
@@ -25,17 +21,16 @@ export const ContactSection = () => (
       <div className="contact-bottom">
         <p className="contact-lede" data-reveal>
           Tell me about the moment you want to keep — a portrait, a wedding, a night of
-          music, a product in the right light. The quickest way to reach me is Instagram.
+          music, a product in the right light. Write to me directly, or say hello on
+          Instagram.
         </p>
         <div className="contact-actions" data-reveal>
-          <a
-            className="button"
-            href={instagram.url}
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a className="button" href={contact.href}>
             <span>Start a conversation</span>
             <Icon name="arrow-up-right" size={15} />
+          </a>
+          <a className="contact-email" href={contact.href}>
+            {contact.email}
           </a>
           <a
             className="contact-handle"

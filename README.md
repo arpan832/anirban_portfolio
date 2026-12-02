@@ -23,8 +23,9 @@ quiet interface text. Photographs lead; motion supports them.
 - **Shoot diaries** — a film-first archive. Each diary keeps its native aspect
   ratio inside a charcoal matte, shows a poster until you press play, then hands
   over to native controls with sound.
-- **Contact** — a single, obvious invitation, plus the Instagram handle. There is
-  no email link until a working address exists in the content source.
+- **Contact** — a single, obvious invitation with the working email address
+  (`creatsbyanirban@gmail.com`) and the Instagram handle. The address also closes
+  the footer.
 - **Category pages** — cover, introduction, frame or film count, cinematic
   gallery, keyboard-accessible full-screen viewer, and previous/next stories.
 - **Concert page** — photographs grouped by artist with sticky artist headings.

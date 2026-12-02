@@ -1225,6 +1225,23 @@
   border-color: var(--accent);
 }
 
+.contact-email {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.15rem;
+  transition:
+    color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.contact-email:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* --- Footer -------------------------------------------------------------- */
 
 .footer {
@@ -1305,6 +1322,7 @@
 
 .footer-nav a,
 .footer-social,
+.footer-email,
 .footer-top-link {
   transition: color 0.4s var(--ease);
 }
@@ -1314,6 +1332,15 @@
   display: inline-flex;
   align-items: center;
   min-height: 1.9rem;
+}
+
+.footer-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  overflow-wrap: anywhere;
 }
 
 .footer-social,
@@ -1335,6 +1362,7 @@
 
 .footer-nav a:hover,
 .footer-social:hover,
+.footer-email:hover,
 .footer-top-link:hover {
   color: var(--accent);
 }
