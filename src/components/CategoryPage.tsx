@@ -1,5 +1,6 @@
 import type { MediaItem, PortfolioCategory } from '../data/portfolio'
 import { artists, categories, formatCount } from '../data/portfolio'
+import { EnquireStrip } from './EnquireStrip'
 import { FilmGallery } from './FilmGallery'
 import { ArtistGallery, GalleryGrid } from './Gallery'
 import { Icon } from './Icon'
@@ -116,6 +117,8 @@ export const CategoryPage = ({ category }: { category: PortfolioCategory }) => {
           <GalleryGrid items={category.items} label={`${category.title} photograph`} />
         )}
       </div>
+
+      <EnquireStrip />
 
       <nav className="cat-container cat-next" aria-label="More bodies of work">
         <NextCard category={previous} direction="previous" />

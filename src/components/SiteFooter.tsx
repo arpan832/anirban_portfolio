@@ -72,6 +72,15 @@ export const SiteFooter = () => {
         <a className="footer-email" href={contact.href}>
           {contact.email}
         </a>
+        <a
+          className="footer-social"
+          href={contact.whatsapp}
+          target="_blank"
+          rel="noreferrer"
+        >
+          WhatsApp
+          <Icon name="arrow-up-right" size={12} />
+        </a>
         <a className="footer-social" href={instagram.url} target="_blank" rel="noreferrer">
           Instagram
           <Icon name="arrow-up-right" size={12} />

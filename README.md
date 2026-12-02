@@ -23,11 +23,12 @@ quiet interface text. Photographs lead; motion supports them.
 - **Shoot diaries** — a film-first archive. Each diary keeps its native aspect
   ratio inside a charcoal matte, shows a poster until you press play, then hands
   over to native controls with sound.
-- **Contact** — a single, obvious invitation with the working email address
-  (`creatsbyanirban@gmail.com`) and the Instagram handle. The address also closes
-  the footer.
+- **Contact** — one obvious invitation listing email
+  (`creatsbyanirban@gmail.com`), WhatsApp (`+91 91539 10966`) and Instagram as
+  equal, labelled rows. The same three links close the footer on every page.
 - **Category pages** — cover, introduction, frame or film count, cinematic
-  gallery, keyboard-accessible full-screen viewer, and previous/next stories.
+  gallery, keyboard-accessible full-screen viewer, a closing commissions strip
+  with email · WhatsApp · Instagram, and previous/next stories.
 - **Concert page** — photographs grouped by artist with sticky artist headings.
 - **Shoot diaries page** — a stacked film programme for portrait-format work:
   no crop, lazy source loading, runtime and format recorded beside each film.
@@ -161,6 +162,8 @@ rewrite rule on other static hosts.
   alt text are in place; muted text colours meet WCAG AA contrast.
 - Section links account for the fixed navigation bar with `scroll-margin-top`
   and a matching Lenis offset.
+- Below 900px the text Instagram link leaves the nav and two 44px icon links
+  (email, WhatsApp) take its place, so contact stays one tap away on a phone.
 
 ## Performance
 

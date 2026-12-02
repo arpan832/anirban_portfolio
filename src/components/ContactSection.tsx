@@ -29,17 +29,29 @@ export const ContactSection = () => (
             <span>Start a conversation</span>
             <Icon name="arrow-up-right" size={15} />
           </a>
-          <a className="contact-email" href={contact.href}>
-            {contact.email}
-          </a>
-          <a
-            className="contact-handle"
-            href={instagram.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {instagram.handle}
-          </a>
+          <ul className="contact-list">
+            <li>
+              <a href={contact.href}>
+                <span className="contact-list-label">Email</span>
+                <span className="contact-list-value">{contact.email}</span>
+                <Icon name="arrow-up-right" size={13} />
+              </a>
+            </li>
+            <li>
+              <a href={contact.whatsapp} target="_blank" rel="noreferrer">
+                <span className="contact-list-label">WhatsApp</span>
+                <span className="contact-list-value">{contact.whatsappLabel}</span>
+                <Icon name="arrow-up-right" size={13} />
+              </a>
+            </li>
+            <li>
+              <a href={instagram.url} target="_blank" rel="noreferrer">
+                <span className="contact-list-label">Instagram</span>
+                <span className="contact-list-value">{instagram.handle}</span>
+                <Icon name="arrow-up-right" size={13} />
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
