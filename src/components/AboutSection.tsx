@@ -17,7 +17,7 @@ export const AboutSection = () => (
         </div>
         <figcaption className="about-portrait-caption">
           <span>Anirban</span>
-          <span>Freelance photographer and Videographer </span>
+          <span>Photographer &amp; videographer</span>
         </figcaption>
       </figure>
 

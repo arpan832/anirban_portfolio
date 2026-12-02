@@ -43,9 +43,9 @@ const shouldShowIntro = () => {
 
 const pageTitle = (route: string) => {
   const category = findCategory(route)
-  if (category) return `${category.title} — Anirban.Creates`
+  if (category) return `${category.title} — Anirban Creates`
   if (route !== '/') return 'Not found — Anirban Creates'
-  return 'Anirban Creates — Photography'
+  return 'Anirban Creates — Photography & Film'
 }
 
 const HomePage = ({ heroReady }: { heroReady: boolean }) => (

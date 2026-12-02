@@ -14,17 +14,24 @@ quiet interface text. Photographs lead; motion supports them.
   the matching body of work.
 - **About** — the biography as an editorial block with a drop cap, portrait and
   a quiet pulled quote.
-- **Bodies of work** — five full-bleed covers (concerts, model photoshoot,
-  photographs, wedding, product shoot), each opening its own page. Galleries are
-  untitled masonry columns with one gutter everywhere, so no frame is cropped and
-  the rhythm stays clean.
+- **Bodies of work** — six full-bleed covers (concerts, model photoshoot,
+  photographs, wedding, product shoot, shoot diaries), each opening its own page.
+  Galleries are untitled masonry columns with one gutter everywhere, so no frame
+  is cropped and the rhythm stays clean.
 - **Between the frames** — behind-the-scenes films that load and play only when
   visible, with a play/pause control and silence by design.
-- **Contact** — a single, obvious invitation, plus the Instagram handle. There is
-  no email link until a working address exists in the content source.
-- **Category pages** — cover, introduction, frame count, cinematic gallery,
-  keyboard-accessible full-screen viewer, and previous/next stories.
+- **Shoot diaries** — a film-first archive. Each diary keeps its native aspect
+  ratio inside a charcoal matte, shows a poster until you press play, then hands
+  over to native controls with sound.
+- **Contact** — one obvious invitation listing email
+  (`creatsbyanirban@gmail.com`), WhatsApp (`+91 91539 10966`) and Instagram as
+  equal, labelled rows. The same three links close the footer on every page.
+- **Category pages** — cover, introduction, frame or film count, cinematic
+  gallery, keyboard-accessible full-screen viewer, a closing commissions strip
+  with email · WhatsApp · Instagram, and previous/next stories.
 - **Concert page** — photographs grouped by artist with sticky artist headings.
+- **Shoot diaries page** — a stacked film programme for portrait-format work:
+  no crop, lazy source loading, runtime and format recorded beside each film.
 
 ## Stack
 
@@ -53,7 +60,7 @@ public/                   favicon, film grain, SPA redirect rule
 ## Editing content
 
 All copy and structure live in `src/data/portfolio.ts` (and the biography source
-`src/assets/ABOUTME/aboutme.md`). The five categories are typed objects:
+`src/assets/ABOUTME/aboutme.md`). The six categories are typed objects:
 
 ```ts
 {
@@ -87,32 +94,36 @@ decision.
 
 ### Adding films
 
-Camera-original films are far too heavy to ship (the concert recap alone was
-62 MB). The site imports web copies from `src/assets/_optimized-video/`, and the
-originals stay in `src/assets/` untouched. Recreate a copy with ffmpeg:
+Camera originals are far too heavy to ship (the after-movie alone is 62 MB). The
+site imports web copies from `src/assets/_optimized-video/`; originals stay in
+`src/assets/` untouched.
 
-```bash
-# landscape cover loop — 720p, no audio, fast-start for progressive playback
-ffmpeg -i "src/assets/COVER_PICTURES/concert-cover-video.mp4" -an \
-  -vf scale=1280:720 -c:v libx264 -preset medium -crf 30 \
-  -profile:v high -pix_fmt yuv420p -movflags +faststart \
-  src/assets/_optimized-video/concert-cover.mp4
+Films are listed explicitly in `videoJobs` inside `scripts/optimize-media.mjs`,
+because source filenames (WhatsApp exports, camera names) are not stable enough
+to slug automatically:
 
-# the same film, cropped to the 3:4 behind-the-scenes tile
-ffmpeg -i src/assets/_optimized-video/concert-cover.mp4 -an \
-  -vf crop=540:720:620:0 -c:v libx264 -preset medium -crf 31 \
-  -profile:v high -pix_fmt yuv420p -movflags +faststart \
-  src/assets/_optimized-video/bts-after-movie.mp4
-
-# a poster frame, cropped to the tile's portrait ratio
-ffmpeg -ss 28 -i src/assets/_optimized-video/concert-cover.mp4 -frames:v 1 \
-  -vf crop=540:720:620:0 -c:v libwebp -quality 82 \
-  src/assets/_optimized-video/bts-after-movie.webp
+```js
+{ input: 'SHOOT_DIARIES/Video-98693.mp4', output: 'shoot-diaries-02',
+  maxEdge: 720, crf: 29, posterAt: 2, audio: true }
 ```
 
-Then point `btsSection.videos` (or a cover's `videoSrc` / `poster`) at the new
-files. Every film ships with a poster so reduced-motion and small-screen
+1. Drop the film into its folder under `src/assets/`.
+2. Add a job with a stable `output` name, the longest edge you want, and the
+   second to grab the poster from. `audio: false` strips sound for silent loops;
+   `audio: true` keeps AAC 96 k for the film archive.
+3. Run `npm run media` with [ffmpeg](https://ffmpeg.org/) on your `PATH`. It
+   writes the H.264 MP4 (`+faststart`, stripped metadata) and the WebP poster,
+   skipping any file that is newer than its source.
+4. Import the pair in `src/data/portfolio.ts` and add it to
+   `btsSection.videos`, `shootDiariesFilms`, or a cover's `videoSrc` / `poster`.
+
+Without ffmpeg the script still refreshes stills and leaves the existing video
+files alone. Every film ships with a poster so reduced-motion and small-screen
 visitors see a photograph instead of a blank frame.
+
+Covers can opt into a matte with `coverFit: 'contain'` — the portrait Shoot
+Diaries cover uses this to sit full-height against a blurred copy of its own
+poster instead of being cropped into a wide band.
 
 ## Scripts
 
@@ -121,14 +132,15 @@ npm run dev      # local development
 npm run build    # type-check + production build
 npm run preview  # preview the build
 npm run lint     # oxlint
-npm run media    # regenerate optimised images (ImageMagick)
+npm run media    # regenerate optimised images (ImageMagick) and films (ffmpeg)
 ```
 
 ## Routing and deployment
 
 The site uses the History API with direct-load support for `/`, `/work/concerts`,
-`/work/model-photoshoot`, `/work/photographs`, `/work/wedding` and
-`/work/product-shoot`. Unknown paths render a graceful not-found page.
+`/work/model-photoshoot`, `/work/photographs`, `/work/wedding`,
+`/work/product-shoot` and `/work/shoot-diaries`. Unknown paths render a graceful
+not-found page.
 
 Hosts must rewrite unknown paths to `index.html` so a deep link can boot the app.
 `public/_redirects` covers Netlify and Cloudflare Pages; add an equivalent
@@ -150,12 +162,14 @@ rewrite rule on other static hosts.
   alt text are in place; muted text colours meet WCAG AA contrast.
 - Section links account for the fixed navigation bar with `scroll-margin-top`
   and a matching Lenis offset.
+- Below 900px the text Instagram link leaves the nav and two 44px icon links
+  (email, WhatsApp) take its place, so contact stays one tap away on a phone.
 
 ## Performance
 
-The production build is about 30 MB in total (down from 84 MB before the films
-were transcoded): roughly 15 MB of video, 15 MB of WebP across both responsive
-sizes, and one CSS and one JS bundle (about 39 kB / 8.4 kB gzipped and 421 kB /
-135 kB gzipped). Videos stream with `preload="metadata"`, posters paint first,
-and only the players near the viewport ever receive a `src`. Phones and
+The production build is about 35 MB in total: roughly 21 MB of video, 14 MB of
+WebP across both responsive sizes, and one CSS and one JS bundle (about 43 kB /
+9.1 kB gzipped and 426 kB / 136 kB gzipped). Archive films carry no `src` until
+they are played; loops stream with `preload="metadata"`, posters paint first, and
+only the players near the viewport ever receive a source. Phones and
 reduced-motion visitors get a responsive still instead of the cover film.

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { instagram } from '../data/portfolio'
+import { contact, instagram } from '../data/portfolio'
 import { useRouter } from '../lib/router'
 import { scrollToSection, scrollToTop } from '../lib/scroll'
 import { Icon } from './Icon'
@@ -49,6 +49,7 @@ export const SiteNav = () => {
         {sections.map((section) => (
           <a
             key={section.id}
+            data-nav-section={section.id}
             href={onHome ? `#${section.id}` : `/#${section.id}`}
             className={section.id === 'work' && !onHome ? 'is-active' : undefined}
             aria-current={section.id === 'work' && !onHome ? 'page' : undefined}
@@ -61,6 +62,25 @@ export const SiteNav = () => {
           </a>
         ))}
       </nav>
+
+      <div className="nav-contact">
+        <a
+          className="nav-icon"
+          href={contact.href}
+          aria-label={`Email ${contact.email}`}
+        >
+          <Icon name="mail" size={16} />
+        </a>
+        <a
+          className="nav-icon"
+          href={contact.whatsapp}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`WhatsApp ${contact.whatsappLabel}`}
+        >
+          <Icon name="whatsapp" size={16} />
+        </a>
+      </div>
 
       <a
         className="nav-social"
