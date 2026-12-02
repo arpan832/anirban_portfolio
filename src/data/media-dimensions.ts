@@ -49,7 +49,7 @@ export const mediaDimensions: Record<string, [number, number]> = {
   "CONCERT MOMENT/CONCERT MOMENT/T.R.A.P/SAVE_20261118_070459.webp": [1353, 1800],
   "COVER_PICTURES/concert-cover/T.R.A.P.webp": [1350, 1800],
   "COVER_PICTURES/modelpictures-cover/IMG_5332 (1).webp": [1800, 1013],
-  "COVER_PICTURES/photograph-cover/IMG_0165.webp": [1800, 1012],
+  "COVER_PICTURES/photograph-cover/IMG_0078.webp": [1800, 1012],
   "COVER_PICTURES/Product-cover/1779813968611.webp": [1350, 1800],
   "COVER_PICTURES/weeding-cover/weeding.webp": [1800, 1013],
   "Hero.webp": [1800, 1200],

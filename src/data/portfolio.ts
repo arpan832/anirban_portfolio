@@ -62,6 +62,11 @@ const optimizedSmall = import.meta.glob<string>(
   { eager: true, query: '?url', import: 'default' },
 )
 
+const originals = import.meta.glob<string>(
+  '../assets/**/*.{jpg,JPG,jpeg,JPEG,png,PNG}',
+  { eager: true, query: '?url', import: 'default' },
+)
+
 const optimizedKey = (path: string) =>
   path.replace('../assets/', '../assets/_optimized/').replace(/\.[^.]+$/, '.webp')
 
@@ -69,13 +74,14 @@ const smallKey = (key: string) => key.replace('/_optimized/', '/_optimized-small
 
 const sortKeys = (keys: string[]) => [...keys].sort((a, b) => a.localeCompare(b))
 
-const buildMedia = (key: string, alt: string): MediaItem => {
+const buildMedia = (key: string, alt: string, originalPath?: string): MediaItem => {
   const largeSrc = optimized[key]
   const smallSrc = optimizedSmall[smallKey(key)]
   const size = mediaDimensions[key.replace('../assets/_optimized/', '')]
+  const fallbackSrc = originalPath ? originals[originalPath] : undefined
 
   return {
-    src: largeSrc ?? '',
+    src: largeSrc ?? fallbackSrc ?? '',
     srcSet:
       largeSrc && smallSrc ? `${smallSrc} 860w, ${largeSrc} 1800w` : undefined,
     alt,
@@ -85,7 +91,7 @@ const buildMedia = (key: string, alt: string): MediaItem => {
 }
 
 const media = (originalPath: string, alt: string) =>
-  buildMedia(optimizedKey(originalPath), alt)
+  buildMedia(optimizedKey(originalPath), alt, originalPath)
 
 const galleryKeys = (prefix: string) => sortKeys(Object.keys(optimized).filter((key) => key.startsWith(prefix)))
 
@@ -174,7 +180,7 @@ const concertPoster = media(
 )
 
 export const hero = {
-  eyebrow: 'Freelance photographer — India',
+  eyebrow: 'Freelancer — West Bengal,India',
   lede: 'Portraits, weddings, concerts and products — photographed for the atmosphere of a moment, the light falling through it, and the things that are easy to miss.',
   image: media(
     '../assets/Hero.jpg',
@@ -225,12 +231,12 @@ export const about = {
     'Anirban holding a camera in an open field',
   ),
   paragraphs: [
-    "Hi, I'm Anirban, a freelance photographer passionate about capturing people, emotions and meaningful moments through my lens.",
-    'I specialise in portrait, fashion, wedding, event, concert and product photography, creating images that capture the atmosphere, personality and details of every subject.',
+    "Hi, I'm Anirban, a  18 year old freelance photographer and cinematographer  passionate about capturing people, emotions and meaningful moments through my lens.",
+    'I specialise in portrait, fashion, wedding, event, concert and product photography and videography, creating images that capture the atmosphere, personality and details of every subject.',
     "Whether it's documenting the energy of a live concert, preserving the emotions of a special occasion, or creating striking portraits, I aim to deliver photographs that are visually engaging and meaningful. I enjoy exploring creativity through light, composition and perspective, bringing every frame together with my own visual approach.",
   ],
-  quote: "Every moment has a story. I'm here to capture it.",
-  practices: ['Portrait', 'Fashion', 'Wedding', 'Event', 'Concert', 'Product'],
+  quote: "Make Every Frame Cinematic.",
+  practices: ['Portrait', 'Fashion', 'Wedding', 'Event', 'Concert', 'Product','Videography'],
 }
 
 export const instagram = {
@@ -282,7 +288,7 @@ export const categories: PortfolioCategory[] = [
     intro:
       'Not commissioned, not staged. Frames collected while walking — morning haze on an open ground, a face in a crowd, a scene that asked quietly to be kept.',
     cover: media(
-      '../assets/COVER_PICTURES/photograph-cover/IMG_0165.jpg',
+      '../assets/COVER_PICTURES/photograph-cover/IMG_0078.jpg',
       'A crowd with raised hands and flags in warm evening light',
     ),
     items: photographImages,
@@ -297,7 +303,7 @@ export const categories: PortfolioCategory[] = [
     intro:
       'Wedding days move in a blur of people and feeling. I look for the small, unposed truths inside it — a grandmother adjusting a veil, a stolen glance, the stillness just before the vows.',
     cover: media(
-      '../assets/COVER_PICTURES/weeding-cover/weeding.jpg',
+      '../assets/COVER_PICTURES/weeding-cover/IMG_8801.jpg',
       'Bride seated in a white and red lehenga beside a river',
     ),
     items: weddingImages,

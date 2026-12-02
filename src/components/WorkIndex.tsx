@@ -13,12 +13,7 @@ export const WorkIndex = () => (
           </p>
           <h2 className="display" id="archive-title" data-lines>
             <span className="line">
-              <span className="line-inner">Five ways </span>
-            </span>
-            <span className="line">
-              <span className="line-inner">
-                of <em>seeing.</em>{' '}
-              </span>
+              <span className="line-inner">My Works  </span>
             </span>
           </h2>
         </div>
