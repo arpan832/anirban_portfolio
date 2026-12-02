@@ -34,7 +34,7 @@ quiet interface text. Photographs lead; motion supports them.
 - **Shoot diaries page** — a stacked film programme for portrait-format work:
   no crop, lazy source loading, runtime and format recorded beside each film.
 - **Music** — archives with a track loop it quietly under the photographs
-  (model photoshoot, wedding, and each concert artist); everything else stays
+  (model photoshoot, photographs, wedding, and each concert artist); everything else stays
   silent. Sound waits for a deliberate tap — the speaker in the nav or the small
   "Sound on" pill — then follows you across pages.
 
@@ -140,7 +140,8 @@ Background music lives in `src/assets/MUSIC`, one folder per archive:
 | Page | File |
 | --- | --- |
 | `/work/model-photoshoot` | `MODEL_PHOTOSHOOT/Model_photoshoot.mp3` |
-| `/work/wedding` | `WEEDING/wEEDING.mp3` |
+| `/work/photographs` | `PHOTGRAPHS/photographs.mp3` |
+| `/work/wedding` | `WEEDING/wEEDING.mp3` (loop edit) |
 | `/work/concerts` | one track per artist folder under `CONCERTS/` |
 
 Concert tracks are keyed by artist id (`anirban-bhattacharya`,
@@ -162,8 +163,10 @@ much louder than the last. The values here came from `ffmpeg -af loudnorm`,
 balanced towards −12 LUFS, and the overall bed sits at `MASTER_LEVEL = 0.34`
 in `src/lib/music.ts` — lower it if the room should be quieter. Pages without an
 entry stay silent on purpose, so
-the archive never plays music that was not chosen for it. The wedding mix is a
-full 62 minutes; it streams while it plays instead of downloading up front.
+the archive never plays music that was not chosen for it. The wedding original
+is a 62-minute mix; the shipped file is a 12-minute loop edit at 96 kbps
+(8.7 MB) with softened highs, a gentler top end and 2.5-second fades at both
+edges, so the loop breathes instead of cutting.
 
 ## Scripts
 
@@ -213,10 +216,9 @@ rewrite rule on other static hosts.
 
 ## Performance
 
-The production build is about 119 MB in total, almost all of it archive media:
-about 21 MB of video, 14 MB of WebP across both responsive sizes, and 87 MB of
-music (the 62-minute wedding mix alone is 58 MB). The music is streamed
-progressively, only the current page's track is loaded, and the next concert
+The production build is about 73 MB in total, almost all of it archive media:
+about 21 MB of video, 14 MB of WebP across both responsive sizes, and 38 MB of
+music. The music is streamed progressively, only the current page's track is loaded, and the next concert
 track is buffered while you look at the current artist — data-saver and 2G
 visitors skip that preload. The CSS and JS bundles are about 47 kB / 9.7 kB and
 436 kB / 139 kB gzipped.
