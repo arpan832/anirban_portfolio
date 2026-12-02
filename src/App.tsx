@@ -8,6 +8,7 @@ import {
   prefersReducedMotion,
   ScrollTrigger,
 } from './lib/gsap'
+import { getMusicState, stopMusic, unlockMusic } from './lib/music'
 import { usePageReveals } from './lib/motion'
 import { RouterProvider } from './lib/RouterProvider'
 import { readPath } from './lib/router'
@@ -27,6 +28,7 @@ import { PreviewStrip, Ticker } from './components/PreviewStrip'
 import { ScrollProgress } from './components/ScrollProgress'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteNav } from './components/SiteNav'
+import { SoundPrompt } from './components/SoundPrompt'
 import { WorkIndex } from './components/WorkIndex'
 
 const INTRO_KEY = 'anirban-creates:intro'
@@ -70,6 +72,33 @@ function App() {
   const [heroReady, setHeroReady] = useState(() => !shouldShowIntro())
 
   usePageReveals(shellRef, route)
+
+  /* Music follows the page, but never starts without a gesture. */
+  useEffect(() => {
+    if (route === '/' || !findCategory(route)) stopMusic()
+  }, [route])
+
+  useEffect(() => {
+    const attempt = (fromGesture: boolean) => {
+      const state = getMusicState()
+      if (state.hasTrack && !state.playing) unlockMusic(fromGesture)
+    }
+    const onPointer = () => attempt(true)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Tab' || event.key === 'Enter' || event.key === ' ') attempt(true)
+    }
+    const onScroll = () => attempt(false)
+
+    document.addEventListener('pointerdown', onPointer, { passive: true })
+    document.addEventListener('keydown', onKey)
+    window.addEventListener('scroll', onScroll, { passive: true, once: true })
+
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
 
   /* Smooth scrolling — rebuilt for each page, cleaned up on the way out. */
   useEffect(() => {
@@ -220,6 +249,7 @@ function App() {
 
       <ScrollProgress />
       <SiteNav />
+      <SoundPrompt />
 
       <div className="site-shell" ref={shellRef}>
         {introActive ? (

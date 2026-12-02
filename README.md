@@ -24,14 +24,19 @@ quiet interface text. Photographs lead; motion supports them.
   ratio inside a charcoal matte, shows a poster until you press play, then hands
   over to native controls with sound.
 - **Contact** — one obvious invitation listing email
-  (`creatsbyanirban@gmail.com`), WhatsApp (`+91 91539 10966`) and Instagram as
+  (`creatsbyanirban@gmail.com`), WhatsApp (`+91 89448 39676`) and Instagram as
   equal, labelled rows. The same three links close the footer on every page.
 - **Category pages** — cover, introduction, frame or film count, cinematic
   gallery, keyboard-accessible full-screen viewer, a closing commissions strip
   with email · WhatsApp · Instagram, and previous/next stories.
 - **Concert page** — photographs grouped by artist with sticky artist headings.
+  The page's music follows the artist in front of you, crossfading as you scroll.
 - **Shoot diaries page** — a stacked film programme for portrait-format work:
   no crop, lazy source loading, runtime and format recorded beside each film.
+- **Music** — archives with a track loop it quietly under the photographs
+  (model photoshoot, wedding, and each concert artist); everything else stays
+  silent. Sound waits for a deliberate tap — the speaker in the nav or the small
+  "Sound on" pill — then follows you across pages.
 
 ## Stack
 
@@ -46,14 +51,17 @@ src/
   index.css               design tokens, reset, typography, shared utilities
   App.css                 page and component composition
   data/portfolio.ts       galleries, categories, copy — the content source
+  data/music.ts           which track belongs to which archive and artist
   data/media-dimensions.ts  generated intrinsic sizes (width/height attributes)
-  lib/                    gsap setup, scroll helpers, reveal system, router
+  lib/                    gsap setup, scroll helpers, reveal system, router,
+                          music engine
   components/             nav, hero, sections, gallery, lightbox, footer
 scripts/optimize-media.mjs  generates web derivatives of the photographs
 src/assets/               original media (never modified)
   _optimized/             generated long-edge 1800px WebP
   _optimized-small/       generated long-edge 860px WebP
   _optimized-video/       web-weight H.264 films and their WebP posters
+  MUSIC/                  one folder per archive, one MP3 per concert artist
 public/                   favicon, film grain, SPA redirect rule
 ```
 
@@ -125,6 +133,38 @@ Covers can opt into a matte with `coverFit: 'contain'` — the portrait Shoot
 Diaries cover uses this to sit full-height against a blurred copy of its own
 poster instead of being cropped into a wide band.
 
+### Adding music
+
+Background music lives in `src/assets/MUSIC`, one folder per archive:
+
+| Page | File |
+| --- | --- |
+| `/work/model-photoshoot` | `MODEL_PHOTOSHOOT/Model_photoshoot.mp3` |
+| `/work/wedding` | `WEEDING/wEEDING.mp3` |
+| `/work/concerts` | one track per artist folder under `CONCERTS/` |
+
+Concert tracks are keyed by artist id (`anirban-bhattacharya`,
+`arunita-kanjilal`, `nandy-sisters`, `snigdhajit-bhowmik`, `t-r-a-p`). Scroll
+into an artist's section and their song crossfades in; leave the artists and the
+last one keeps playing.
+
+To add a track, import it in `src/data/music.ts` and add a mapping:
+
+```ts
+export const categoryMusic = {
+  'model-photoshoot': { src: modelPhotoshoot, gain: 0.89 },
+  'product-shoot': { src: productShoot, gain: 1 },
+}
+```
+
+`gain` is a loudness trim, not a volume control — it stops one master arriving
+much louder than the last. The values here came from `ffmpeg -af loudnorm`,
+balanced towards −12 LUFS, and the overall bed sits at `MASTER_LEVEL = 0.34`
+in `src/lib/music.ts` — lower it if the room should be quieter. Pages without an
+entry stay silent on purpose, so
+the archive never plays music that was not chosen for it. The wedding mix is a
+full 62 minutes; it streams while it plays instead of downloading up front.
+
 ## Scripts
 
 ```bash
@@ -154,6 +194,11 @@ rewrite rule on other static hosts.
   reveals and decorative video playback (a still frame is shown instead).
 - Only visible or nearly-visible videos load and play; off-screen videos pause.
 - Videos are muted, `playsInline` and never autoplay sound.
+- Music never autoplays. The nav speaker (or the "Sound on" pill) is the gesture
+  that starts it; the choice is stored in `localStorage`, the button exposes
+  `aria-pressed`, and audio fades out and pauses when the tab is hidden.
+- Changing pages or artists crossfades over two seconds, so the room changes
+  without a cut.
 - The full-screen viewer uses the native dialog element for focus trapping and
   `Escape`; arrow keys step through frames and focus returns to the photograph
   that opened it. Images are contained inside the stage, so the whole frame is
@@ -162,14 +207,21 @@ rewrite rule on other static hosts.
   alt text are in place; muted text colours meet WCAG AA contrast.
 - Section links account for the fixed navigation bar with `scroll-margin-top`
   and a matching Lenis offset.
-- Below 900px the text Instagram link leaves the nav and two 44px icon links
-  (email, WhatsApp) take its place, so contact stays one tap away on a phone.
+- Below 900px the text Instagram link leaves the nav and three 44px icon
+  buttons (sound, email, WhatsApp) take its place, so sound and contact stay
+  one tap away on a phone.
 
 ## Performance
 
-The production build is about 35 MB in total: roughly 21 MB of video, 14 MB of
-WebP across both responsive sizes, and one CSS and one JS bundle (about 43 kB /
-9.1 kB gzipped and 426 kB / 136 kB gzipped). Archive films carry no `src` until
-they are played; loops stream with `preload="metadata"`, posters paint first, and
-only the players near the viewport ever receive a source. Phones and
-reduced-motion visitors get a responsive still instead of the cover film.
+The production build is about 119 MB in total, almost all of it archive media:
+about 21 MB of video, 14 MB of WebP across both responsive sizes, and 87 MB of
+music (the 62-minute wedding mix alone is 58 MB). The music is streamed
+progressively, only the current page's track is loaded, and the next concert
+track is buffered while you look at the current artist — data-saver and 2G
+visitors skip that preload. The CSS and JS bundles are about 47 kB / 9.7 kB and
+436 kB / 139 kB gzipped.
+
+Archive films carry no `src` until they are played; loops stream with
+`preload="metadata"`, posters paint first, and only the players near the
+viewport ever receive a source. Phones and reduced-motion visitors get a
+responsive still instead of the cover film.
