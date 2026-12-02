@@ -1,5 +1,6 @@
 import type { MediaItem, PortfolioCategory } from '../data/portfolio'
 import { artists, categories, formatCount } from '../data/portfolio'
+import { FilmGallery } from './FilmGallery'
 import { ArtistGallery, GalleryGrid } from './Gallery'
 import { Icon } from './Icon'
 import { InternalLink } from './InternalLink'
@@ -41,6 +42,7 @@ const NextCard = ({
 )
 
 export const CategoryPage = ({ category }: { category: PortfolioCategory }) => {
+  const unit = category.unit ?? 'frames'
   const index = categories.findIndex((entry) => entry.id === category.id)
   const next = categories[(index + 1) % categories.length]
   const previous = categories[(index - 1 + categories.length) % categories.length]
@@ -60,7 +62,7 @@ export const CategoryPage = ({ category }: { category: PortfolioCategory }) => {
 
         <div className="cat-container">
           <p className="eyebrow cat-eyebrow">
-            {category.eyebrow} — {category.items.length} frames
+            {category.eyebrow} — {category.items.length} {unit}
           </p>
           <h1 className="display cat-title" data-words>
             <Words text={category.title} />
@@ -88,7 +90,7 @@ export const CategoryPage = ({ category }: { category: PortfolioCategory }) => {
           </p>
           <dl className="cat-facts" data-reveal>
             <div>
-              <dt>Frames</dt>
+              <dt>{unit === 'films' ? 'Films' : 'Frames'}</dt>
               <dd>{category.items.length}</dd>
             </div>
             <div>
@@ -108,6 +110,8 @@ export const CategoryPage = ({ category }: { category: PortfolioCategory }) => {
       <div className="cat-container cat-body">
         {category.id === 'concerts' ? (
           <ArtistGallery artists={artists} />
+        ) : category.unit === 'films' ? (
+          <FilmGallery films={category.items} />
         ) : (
           <GalleryGrid items={category.items} label={`${category.title} photograph`} />
         )}

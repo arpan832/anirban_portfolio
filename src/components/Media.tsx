@@ -176,13 +176,56 @@ export const CoverMedia = ({
   }, [])
 
   if (item.kind === 'video' && item.videoSrc && allowVideo) {
+    const poster = item.poster ?? item.src
+
+    /* Portrait films get a blurred matte so the frame is never cropped. */
+    if (item.coverFit === 'contain') {
+      return (
+        <div className="cover-video-shell">
+          {poster ? (
+            <span
+              className="cover-video-backdrop"
+              style={{ backgroundImage: `url(${poster})` }}
+              aria-hidden="true"
+            />
+          ) : null}
+          <SmartVideo
+            src={item.videoSrc}
+            poster={poster}
+            label={item.alt}
+            className="cover-video"
+          />
+        </div>
+      )
+    }
+
     return (
       <SmartVideo
         src={item.videoSrc}
-        poster={item.poster}
+        poster={poster}
         label={item.alt}
         className={className}
       />
+    )
+  }
+
+  if (item.coverFit === 'contain') {
+    return (
+      <div className="cover-video-shell">
+        {item.src ? (
+          <span
+            className="cover-video-backdrop"
+            style={{ backgroundImage: `url(${item.src})` }}
+            aria-hidden="true"
+          />
+        ) : null}
+        <SmartImage
+          item={item}
+          className="cover-still"
+          sizes={sizes}
+          eager={eager}
+        />
+      </div>
     )
   }
 

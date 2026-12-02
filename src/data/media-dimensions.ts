@@ -51,6 +51,7 @@ export const mediaDimensions: Record<string, [number, number]> = {
   "COVER_PICTURES/modelpictures-cover/IMG_5332 (1).webp": [1800, 1013],
   "COVER_PICTURES/photograph-cover/IMG_0078.webp": [1800, 1012],
   "COVER_PICTURES/Product-cover/1779813968611.webp": [1350, 1800],
+  "COVER_PICTURES/weeding-cover/IMG_8801.webp": [1353, 1800],
   "COVER_PICTURES/weeding-cover/weeding.webp": [1800, 1013],
   "Hero.webp": [1800, 1200],
   "MODEL PHOTOSHOOT/MODEL PHOTOSHOOT/IMG_3699.webp": [1012, 1800],
@@ -92,6 +93,5 @@ export const mediaDimensions: Record<string, [number, number]> = {
   "WEDDING/WEDDING/IMG_8752.webp": [1800, 1012],
   "WEDDING/WEDDING/IMG_8784.webp": [1353, 1800],
   "WEDDING/WEDDING/IMG_8796.webp": [1800, 1200],
-  "WEDDING/WEDDING/IMG_8801.webp": [1353, 1800],
   "WEDDING/WEDDING/IMG_8803.webp": [1350, 1800],
 }

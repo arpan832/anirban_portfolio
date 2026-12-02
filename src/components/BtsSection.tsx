@@ -45,7 +45,7 @@ export const BtsSection = () => (
             <figcaption className="bts-caption">
               <span className="bts-caption-index">{formatCount(index + 1)}</span>
               <span>{video.label}</span>
-              <span className="bts-caption-note">Silent loop</span>
+              <span className="bts-caption-note">{video.duration}</span>
             </figcaption>
           </figure>
         ))}

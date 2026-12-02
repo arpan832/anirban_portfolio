@@ -1,10 +1,16 @@
 import concertCoverVideo from '../assets/_optimized-video/concert-cover.mp4'
-import btsStageVideo from '../assets/_optimized-video/bts-stage.mp4'
-import btsWorkingVideo from '../assets/_optimized-video/bts-working.mp4'
+import bts01Video from '../assets/_optimized-video/bts-01.mp4'
+import bts01Poster from '../assets/_optimized-video/bts-01.webp'
+import bts02Video from '../assets/_optimized-video/bts-02.mp4'
+import bts02Poster from '../assets/_optimized-video/bts-02.webp'
 import btsAfterMovieVideo from '../assets/_optimized-video/bts-after-movie.mp4'
 import btsAfterMoviePoster from '../assets/_optimized-video/bts-after-movie.webp'
-import btsStagePoster from '../assets/_optimized-video/bts-stage.webp'
-import btsWorkingPoster from '../assets/_optimized-video/bts-working.webp'
+import shootDiariesCoverVideo from '../assets/_optimized-video/shoot-diaries-cover.mp4'
+import shootDiariesCoverPoster from '../assets/_optimized-video/shoot-diaries-cover.webp'
+import shootDiaries01Video from '../assets/_optimized-video/shoot-diaries-01.mp4'
+import shootDiaries01Poster from '../assets/_optimized-video/shoot-diaries-01.webp'
+import shootDiaries02Video from '../assets/_optimized-video/shoot-diaries-02.mp4'
+import shootDiaries02Poster from '../assets/_optimized-video/shoot-diaries-02.webp'
 import { mediaDimensions } from './media-dimensions'
 
 /**
@@ -28,6 +34,12 @@ export type MediaItem = {
   /** Video source for cover items that play a silent loop. */
   videoSrc?: string
   poster?: string
+  /** How a cover film should sit in its band. Defaults to filling it. */
+  coverFit?: 'cover' | 'contain'
+  /** Film metadata — used by the Shoot Diaries archive. */
+  title?: string
+  note?: string
+  duration?: string
   /** Intrinsic size of the large derivative, for width/height attributes. */
   width?: number
   height?: number
@@ -43,6 +55,8 @@ export type PortfolioCategory = {
   intro: string
   cover: MediaItem
   items: MediaItem[]
+  /** What the archive counts. Films default to "frames". */
+  unit?: 'frames' | 'films'
 }
 
 export type ArtistGroup = {
@@ -62,11 +76,6 @@ const optimizedSmall = import.meta.glob<string>(
   { eager: true, query: '?url', import: 'default' },
 )
 
-const originals = import.meta.glob<string>(
-  '../assets/**/*.{jpg,JPG,jpeg,JPEG,png,PNG}',
-  { eager: true, query: '?url', import: 'default' },
-)
-
 const optimizedKey = (path: string) =>
   path.replace('../assets/', '../assets/_optimized/').replace(/\.[^.]+$/, '.webp')
 
@@ -74,14 +83,13 @@ const smallKey = (key: string) => key.replace('/_optimized/', '/_optimized-small
 
 const sortKeys = (keys: string[]) => [...keys].sort((a, b) => a.localeCompare(b))
 
-const buildMedia = (key: string, alt: string, originalPath?: string): MediaItem => {
+const buildMedia = (key: string, alt: string): MediaItem => {
   const largeSrc = optimized[key]
   const smallSrc = optimizedSmall[smallKey(key)]
   const size = mediaDimensions[key.replace('../assets/_optimized/', '')]
-  const fallbackSrc = originalPath ? originals[originalPath] : undefined
 
   return {
-    src: largeSrc ?? fallbackSrc ?? '',
+    src: largeSrc ?? '',
     srcSet:
       largeSrc && smallSrc ? `${smallSrc} 860w, ${largeSrc} 1800w` : undefined,
     alt,
@@ -91,7 +99,7 @@ const buildMedia = (key: string, alt: string, originalPath?: string): MediaItem 
 }
 
 const media = (originalPath: string, alt: string) =>
-  buildMedia(optimizedKey(originalPath), alt, originalPath)
+  buildMedia(optimizedKey(originalPath), alt)
 
 const galleryKeys = (prefix: string) => sortKeys(Object.keys(optimized).filter((key) => key.startsWith(prefix)))
 
@@ -180,13 +188,13 @@ const concertPoster = media(
 )
 
 export const hero = {
-  eyebrow: 'Freelancer — West Bengal,India',
-  lede: 'Portraits, weddings, concerts and products — photographed for the atmosphere of a moment, the light falling through it, and the things that are easy to miss.',
+  eyebrow: 'Freelancer — West Bengal, India',
+  lede: 'Portraits, weddings, concerts, products and films — made for the atmosphere of a moment, the light falling through it, and the things that are easy to miss.',
   image: media(
     '../assets/Hero.jpg',
     'Two children pushing a bicycle across open ground in the early morning haze',
   ),
-  meta: 'Portrait · Fashion · Wedding · Event · Concert · Product',
+  meta: 'Portrait · Fashion · Wedding · Event · Concert · Product · Film',
 }
 
 export const previewHeading = {
@@ -231,18 +239,61 @@ export const about = {
     'Anirban holding a camera in an open field',
   ),
   paragraphs: [
-    "Hi, I'm Anirban, a  18 year old freelance photographer and cinematographer  passionate about capturing people, emotions and meaningful moments through my lens.",
-    'I specialise in portrait, fashion, wedding, event, concert and product photography and videography, creating images that capture the atmosphere, personality and details of every subject.',
+    "Hi, I'm Anirban — an 18-year-old freelance photographer and cinematographer, passionate about capturing people, emotions and meaningful moments through my lens.",
+    'I specialise in portrait, fashion, wedding, event, concert and product photography and videography, creating images and films that capture the atmosphere, personality and details of every subject.',
     "Whether it's documenting the energy of a live concert, preserving the emotions of a special occasion, or creating striking portraits, I aim to deliver photographs that are visually engaging and meaningful. I enjoy exploring creativity through light, composition and perspective, bringing every frame together with my own visual approach.",
   ],
   quote: "Make Every Frame Cinematic.",
-  practices: ['Portrait', 'Fashion', 'Wedding', 'Event', 'Concert', 'Product','Videography'],
+  practices: ['Portrait', 'Fashion', 'Wedding', 'Event', 'Concert', 'Product', 'Videography'],
 }
 
 export const instagram = {
   url: 'https://www.instagram.com/anirban.creats/',
   handle: '@anirban.Creates',
 }
+
+/* --------------------------------------------------------------------------
+   Shoot diaries
+-------------------------------------------------------------------------- */
+
+/** Portrait-format cover film: Anirban lighting a young woman in a blue gown. */
+const shootDiariesCover: MediaItem = {
+  src: shootDiariesCoverPoster,
+  alt: 'Anirban filming a young woman in a blue gown against a wood-panelled wall',
+  kind: 'video',
+  videoSrc: shootDiariesCoverVideo,
+  poster: shootDiariesCoverPoster,
+  coverFit: 'contain',
+  width: 478,
+  height: 850,
+}
+
+const shootDiariesFilms: MediaItem[] = [
+  {
+    src: shootDiaries01Poster,
+    videoSrc: shootDiaries01Video,
+    poster: shootDiaries01Poster,
+    kind: 'video',
+    alt: 'A young man sitting on the steps of an open-air amphitheatre with a satchel, graded in teal and cream',
+    title: 'Steps, in the afternoon',
+    note: 'A portrait session on the worn steps of an amphitheatre — a satchel, a green shirt, and the unhurried minute before the frame.',
+    duration: '0:24',
+    width: 720,
+    height: 960,
+  },
+  {
+    src: shootDiaries02Poster,
+    videoSrc: shootDiaries02Video,
+    poster: shootDiaries02Poster,
+    kind: 'video',
+    alt: 'A woman with long dark hair walking into a pink-lit beauty store',
+    title: 'The beauty aisle',
+    note: 'A cosmetics shoot filmed in one continuous walk — pink light, mirrored counters, and the small choreography of moving a model into position.',
+    duration: '0:51',
+    width: 676,
+    height: 1200,
+  },
+]
 
 export const categories: PortfolioCategory[] = [
   {
@@ -323,6 +374,19 @@ export const categories: PortfolioCategory[] = [
     ),
     items: productImages,
   },
+  {
+    id: 'shoot-diaries',
+    path: '/work/shoot-diaries',
+    number: '06',
+    title: 'Shoot Diaries',
+    eyebrow: 'Motion & film',
+    summary: 'The shoot, from the inside.',
+    intro:
+      'Two films from recent sets — the walk to the light, the checks, the in-between minutes that rarely reach the final edit. Documented as they happened, with sound.',
+    unit: 'films',
+    cover: shootDiariesCover,
+    items: shootDiariesFilms,
+  },
 ]
 
 export const btsSection = {
@@ -330,22 +394,25 @@ export const btsSection = {
   note: 'The unposed hours — setting the light, waiting for the moment, and the slow work that makes a photograph look effortless.',
   videos: [
     {
+      src: bts01Video,
+      poster: bts01Poster,
+      label: 'The mirror check',
+      duration: '0:36',
+      alt: 'Behind the scenes of a cosmetics shoot: Anirban filming a model at a lit vanity mirror inside a beauty store',
+    },
+    {
       src: btsAfterMovieVideo,
       poster: btsAfterMoviePoster,
-      label: 'Behind the scenes — film 01',
-      alt: 'Concert after-movie: a singer on stage under blue light, filmed from the crowd',
+      label: 'Arunita Kanjilal, live in Malda',
+      duration: '0:52',
+      alt: 'Concert after-movie: Arunita Kanjilal singing on stage under white light, framed by the crowd holding up phones',
     },
     {
-      src: btsStageVideo,
-      poster: btsStagePoster,
-      label: 'Behind the scenes — film 02',
-      alt: 'Behind the scenes: a photographer framing a model in a blue gown',
-    },
-    {
-      src: btsWorkingVideo,
-      poster: btsWorkingPoster,
-      label: 'Behind the scenes — film 03',
-      alt: 'Behind the scenes: a videographer setting up beside a rack of camera bags',
+      src: bts02Video,
+      poster: bts02Poster,
+      label: 'The blue gown',
+      duration: '0:13',
+      alt: 'Behind the scenes: Anirban filming a young woman in a blue gown against a wood-panelled wall',
     },
   ],
 }
@@ -357,6 +424,7 @@ export const tickerWords = [
   'Event',
   'Concert',
   'Product',
+  'Film',
   'Light',
   'Atmosphere',
 ]
