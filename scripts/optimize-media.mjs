@@ -36,16 +36,16 @@ const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp'])
  * the data module imports; posters are pulled from `posterAt` seconds in.
  */
 const videoJobs = [
-  { input: 'BTS/bts-01.mp4', output: 'bts-01', maxEdge: 640, crf: 29, posterAt: 2, audio: false },
+  { input: 'BTS/bts-01.mp4', output: 'bts-01', maxEdge: 640, crf: 29, posterAt: 2, audio: true },
   {
     input: 'BTS/AFTER MOVIE/lv_0_20251230132800.mp4',
     output: 'bts-after-movie',
     maxEdge: 640,
     crf: 29,
     posterAt: 2,
-    audio: false,
+    audio: true,
   },
-  { input: 'BTS/bts-02.mp4', output: 'bts-02', maxEdge: 640, crf: 29, posterAt: 2, audio: false },
+  { input: 'BTS/bts-02.mp4', output: 'bts-02', maxEdge: 640, crf: 29, posterAt: 2, audio: true },
   {
     input: 'SHOOT_DIARIES/VID-20251030-WA0053.mp4',
     output: 'shoot-diaries-01',

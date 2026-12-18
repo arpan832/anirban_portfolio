@@ -55,11 +55,18 @@ type SmartVideoProps = {
   label: string
   className?: string
   controls?: boolean
+  /** Offer a sound control. Films always start muted; sound is opt-in. */
+  sound?: boolean
+  /** Controlled sound state; the parent decides which film is audible. */
+  soundOn?: boolean
+  onSoundChange?: (muted: boolean) => void
 }
 
 /**
- * Muted, looping preview that only fetches its file when it approaches the
- * viewport and only plays while visible. Reduced-motion visitors get the poster.
+ * Looping preview that only fetches its file when it approaches the viewport
+ * and only plays while visible. Muted by default; `sound` adds an opt-in
+ * speaker control whose state the parent owns. Reduced-motion visitors get
+ * the poster.
  */
 export const SmartVideo = ({
   src,
@@ -67,6 +74,9 @@ export const SmartVideo = ({
   label,
   className,
   controls = false,
+  sound = false,
+  soundOn = false,
+  onSoundChange,
 }: SmartVideoProps) => {
   const videoRef = useRef<HTMLVideoElement>(null)
   const inView = useRef(false)
@@ -74,6 +84,15 @@ export const SmartVideo = ({
   const [playing, setPlaying] = useState(false)
   const [reduced] = useState(prefersReducedMotion)
   const allowed = !reduced
+  const muted = !sound || !soundOn
+
+  /* Keep the element in step with the controlled state; sound is an external
+     browser setting, not a render-time value. */
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = !sound || !soundOn
+  }, [sound, soundOn])
 
   useEffect(() => {
     const video = videoRef.current
@@ -113,6 +132,15 @@ export const SmartVideo = ({
     else video.pause()
   }
 
+  const toggleSound = () => {
+    const video = videoRef.current
+    if (!video || !onSoundChange) return
+    const nextMuted = soundOn
+    video.muted = nextMuted
+    onSoundChange(nextMuted)
+    if (!nextMuted && video.paused) attemptPlay(video)
+  }
+
   return (
     <>
       <video
@@ -120,7 +148,7 @@ export const SmartVideo = ({
         className={className}
         src={allowed && near ? src : undefined}
         poster={poster}
-        muted
+        muted={muted}
         loop
         playsInline
         preload={near ? 'metadata' : 'none'}
@@ -130,14 +158,29 @@ export const SmartVideo = ({
         tabIndex={-1}
       />
       {controls && allowed && !reduced ? (
-        <button
-          type="button"
-          className="video-toggle"
-          onClick={toggle}
-          aria-label={playing ? `Pause ${label}` : `Play ${label}`}
-        >
-          <Icon name={playing ? 'pause' : 'play'} size={12} />
-        </button>
+        <>
+          {sound ? (
+            <button
+              type="button"
+              className={`video-sound${muted ? '' : ' is-on'}`}
+              onClick={toggleSound}
+              aria-pressed={!muted}
+              aria-label={
+                muted ? `Turn sound on for ${label}` : `Turn sound off for ${label}`
+              }
+            >
+              <Icon name={muted ? 'sound-off' : 'sound-on'} size={14} />
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="video-toggle"
+            onClick={toggle}
+            aria-label={playing ? `Pause ${label}` : `Play ${label}`}
+          >
+            <Icon name={playing ? 'pause' : 'play'} size={12} />
+          </button>
+        </>
       ) : null}
       {reduced ? <span className="sr-only">{label} — playing disabled for reduced motion</span> : null}
     </>
