@@ -5,6 +5,7 @@ import { FilmGallery } from './FilmGallery'
 import { ArtistGallery, GalleryGrid } from './Gallery'
 import { Icon } from './Icon'
 import { InternalLink } from './InternalLink'
+import { SectionMusic } from './SectionMusic'
 import { CoverMedia, SmartImage } from './Media'
 
 const Words = ({ text }: { text: string }) => (
@@ -50,6 +51,8 @@ export const CategoryPage = ({ category }: { category: PortfolioCategory }) => {
 
   return (
     <main className="category-page" id="main">
+      <SectionMusic categoryId={category.id} artists={artists} />
+
       <header className="cat-hero">
         <div className="cat-container cat-top">
           <InternalLink href="/" className="back-link">

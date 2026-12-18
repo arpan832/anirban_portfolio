@@ -3,6 +3,7 @@ import { contact, instagram } from '../data/portfolio'
 import { useRouter } from '../lib/router'
 import { scrollToSection, scrollToTop } from '../lib/scroll'
 import { Icon } from './Icon'
+import { SoundToggle } from './SoundToggle'
 import { InternalLink } from './InternalLink'
 
 const sections = [
@@ -63,35 +64,39 @@ export const SiteNav = () => {
         ))}
       </nav>
 
-      <div className="nav-contact">
+      <div className="nav-utility">
+        <SoundToggle />
+
+        <div className="nav-contact">
+          <a
+            className="nav-icon"
+            href={contact.href}
+            aria-label={`Email ${contact.email}`}
+          >
+            <Icon name="mail" size={16} />
+          </a>
+          <a
+            className="nav-icon"
+            href={contact.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`WhatsApp ${contact.whatsappLabel}`}
+          >
+            <Icon name="whatsapp" size={16} />
+          </a>
+        </div>
+
         <a
-          className="nav-icon"
-          href={contact.href}
-          aria-label={`Email ${contact.email}`}
-        >
-          <Icon name="mail" size={16} />
-        </a>
-        <a
-          className="nav-icon"
-          href={contact.whatsapp}
+          className="nav-social"
+          href={instagram.url}
           target="_blank"
           rel="noreferrer"
-          aria-label={`WhatsApp ${contact.whatsappLabel}`}
+          aria-label={`Instagram — ${instagram.handle}`}
         >
-          <Icon name="whatsapp" size={16} />
+          <span>Instagram</span>
+          <Icon name="arrow-up-right" size={13} />
         </a>
       </div>
-
-      <a
-        className="nav-social"
-        href={instagram.url}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`Instagram — ${instagram.handle}`}
-      >
-        <span>Instagram</span>
-        <Icon name="arrow-up-right" size={13} />
-      </a>
     </header>
   )
 }
