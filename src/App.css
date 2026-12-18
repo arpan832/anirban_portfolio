@@ -1181,15 +1181,16 @@
   transform: scale(1.02);
 }
 
-.video-toggle {
+.video-toggle,
+.video-sound {
   position: absolute;
   z-index: 2;
-  right: 0.9rem;
   bottom: 0.9rem;
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
+  padding: 0;
   border: 1px solid rgba(244, 238, 227, 0.4);
   border-radius: 50%;
   background: rgba(20, 18, 14, 0.4);
@@ -1202,7 +1203,17 @@
     border-color 0.4s var(--ease);
 }
 
-.video-toggle:hover {
+.video-toggle {
+  right: 0.9rem;
+}
+
+.video-sound {
+  left: 0.9rem;
+}
+
+.video-toggle:hover,
+.video-sound:hover,
+.video-sound.is-on {
   background: var(--cream);
   border-color: var(--cream);
   color: var(--charcoal);

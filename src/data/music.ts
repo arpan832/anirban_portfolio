@@ -5,7 +5,8 @@ import concertSnigdhajit from '../assets/MUSIC/CONCERTS/SNIGDHAJIT_BHOWMIK/Snigd
 import concertTrap from '../assets/MUSIC/CONCERTS/T.R.A.P/T.R.A.P.mp3'
 import modelPhotoshoot from '../assets/MUSIC/MODEL_PHOTOSHOOT/Model_photoshoot.mp3'
 import photographs from '../assets/MUSIC/PHOTGRAPHS/photographs.mp3'
-import wedding from '../assets/MUSIC/WEEDING/wEEDING.mp3'
+import product from '../assets/MUSIC/PRODUCT_SHOOT/product.mp3'
+import wedding from '../assets/MUSIC/WEEDING/weeding02.mp3'
 
 export type MusicTrack = {
   src: string
@@ -25,9 +26,10 @@ export const artistMusic: Record<string, MusicTrack> = {
 export const categoryMusic: Record<string, MusicTrack> = {
   'model-photoshoot': { src: modelPhotoshoot, gain: 0.89 },
   photographs: { src: photographs, gain: 0.71 },
-  /* The wedding edit already sits at -16 LUFS and is deliberately left a
-     touch quieter than the rest; it should feel like a room, not a song. */
-  wedding: { src: wedding, gain: 1.15 },
+  'product-shoot': { src: product, gain: 1.4 },
+  /* The wedding master is bright and loud; it is left a couple of decibels
+     under the rest so it stays a room, not a song. */
+  wedding: { src: wedding, gain: 0.6 },
 }
 
 export const trackForArtist = (artistId: string) => artistMusic[artistId] ?? null

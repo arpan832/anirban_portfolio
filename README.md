@@ -19,7 +19,9 @@ quiet interface text. Photographs lead; motion supports them.
   Galleries are untitled masonry columns with one gutter everywhere, so no frame
   is cropped and the rhythm stays clean.
 - **Between the frames** — behind-the-scenes films that load and play only when
-  visible, with a play/pause control and silence by design.
+  visible, with a play/pause control and a speaker button on each film. They
+  start muted; one tap brings the set sound in, and only one film can be
+  audible at a time.
 - **Shoot diaries** — a film-first archive. Each diary keeps its native aspect
   ratio inside a charcoal matte, shows a poster until you press play, then hands
   over to native controls with sound.
@@ -34,9 +36,10 @@ quiet interface text. Photographs lead; motion supports them.
 - **Shoot diaries page** — a stacked film programme for portrait-format work:
   no crop, lazy source loading, runtime and format recorded beside each film.
 - **Music** — archives with a track loop it quietly under the photographs
-  (model photoshoot, photographs, wedding, and each concert artist); everything else stays
-  silent. Sound waits for a deliberate tap — the speaker in the nav or the small
-  "Sound on" pill — then follows you across pages.
+  (model photoshoot, photographs, product shoot, wedding, and each concert
+  artist); everything else stays silent. Sound waits for a deliberate tap —
+  the speaker in the nav or the small "Sound on" pill — then follows you
+  across pages.
 
 ## Stack
 
@@ -118,7 +121,8 @@ to slug automatically:
 1. Drop the film into its folder under `src/assets/`.
 2. Add a job with a stable `output` name, the longest edge you want, and the
    second to grab the poster from. `audio: false` strips sound for silent loops;
-   `audio: true` keeps AAC 96 k for the film archive.
+   `audio: true` keeps AAC 96 k. The behind-the-scenes films and the film
+   archive both use it; the cover loops stay silent.
 3. Run `npm run media` with [ffmpeg](https://ffmpeg.org/) on your `PATH`. It
    writes the H.264 MP4 (`+faststart`, stripped metadata) and the WebP poster,
    skipping any file that is newer than its source.
@@ -141,7 +145,8 @@ Background music lives in `src/assets/MUSIC`, one folder per archive:
 | --- | --- |
 | `/work/model-photoshoot` | `MODEL_PHOTOSHOOT/Model_photoshoot.mp3` |
 | `/work/photographs` | `PHOTGRAPHS/photographs.mp3` |
-| `/work/wedding` | `WEEDING/wEEDING.mp3` (loop edit) |
+| `/work/product-shoot` | `PRODUCT_SHOOT/product.mp3` |
+| `/work/wedding` | `WEEDING/weeding02.mp3` |
 | `/work/concerts` | one track per artist folder under `CONCERTS/` |
 
 Concert tracks are keyed by artist id (`anirban-bhattacharya`,
@@ -162,11 +167,10 @@ export const categoryMusic = {
 much louder than the last. The values here came from `ffmpeg -af loudnorm`,
 balanced towards −12 LUFS, and the overall bed sits at `MASTER_LEVEL = 0.34`
 in `src/lib/music.ts` — lower it if the room should be quieter. Pages without an
-entry stay silent on purpose, so
-the archive never plays music that was not chosen for it. The wedding original
-is a 62-minute mix; the shipped file is a 12-minute loop edit at 96 kbps
-(8.7 MB) with softened highs, a gentler top end and 2.5-second fades at both
-edges, so the loop breathes instead of cutting.
+entry stays silent on purpose, so the archive never plays music that was not
+chosen for it. The wedding track (`weeding02.mp3`, 3:09) is trimmed a couple of
+decibels under the rest so it stays a room rather than a song, and the product
+clip is a short 20-second loop.
 
 ## Scripts
 
@@ -196,7 +200,9 @@ rewrite rule on other static hosts.
 - `prefers-reduced-motion: reduce` disables the intro, parallax, pinning, masked
   reveals and decorative video playback (a still frame is shown instead).
 - Only visible or nearly-visible videos load and play; off-screen videos pause.
-- Videos are muted, `playsInline` and never autoplay sound.
+- Videos start muted, `playsInline` and never autoplay sound. Behind-the-scenes
+  films have a per-film speaker button (`aria-pressed`); unmuting one silences
+  the others, and muting returns the section to quiet.
 - Music never autoplays. The nav speaker (or the "Sound on" pill) is the gesture
   that starts it; the choice is stored in `localStorage`, the button exposes
   `aria-pressed`, and audio fades out and pauses when the tab is hidden.
@@ -216,12 +222,12 @@ rewrite rule on other static hosts.
 
 ## Performance
 
-The production build is about 73 MB in total, almost all of it archive media:
-about 21 MB of video, 14 MB of WebP across both responsive sizes, and 38 MB of
-music. The music is streamed progressively, only the current page's track is loaded, and the next concert
-track is buffered while you look at the current artist — data-saver and 2G
-visitors skip that preload. The CSS and JS bundles are about 47 kB / 9.7 kB and
-436 kB / 139 kB gzipped.
+The production build is about 70 MB in total, almost all of it archive media:
+about 22 MB of video, 14 MB of WebP across both responsive sizes, and 34 MB of
+music. The music is streamed progressively, only the current page's track is
+loaded, and the next concert track is buffered while you look at the current
+artist — data-saver and 2G visitors skip that preload. The CSS and JS bundles
+are about 47 kB / 9.7 kB and 437 kB / 139 kB gzipped.
 
 Archive films carry no `src` until they are played; loops stream with
 `preload="metadata"`, posters paint first, and only the players near the
